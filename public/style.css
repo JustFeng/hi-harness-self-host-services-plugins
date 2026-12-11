@@ -1,0 +1,244 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fefdfc;
+  --card: #ffffff;
+  --subtle: #f4f4f5;
+  --fg: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --field-border: #d4d4d8;
+  --primary: #18181b;
+  --primary-fg: #ffffff;
+  --success: #22764d;
+  --danger: #c62828;
+  font:
+    16px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'SF Pro Text',
+    system-ui,
+    sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #18181b;
+    --card: #242426;
+    --subtle: #27272a;
+    --fg: #f4f4f5;
+    --muted: #a1a1aa;
+    --border: #3f3f46;
+    --field-border: #52525b;
+    --primary: #ffffff;
+    --primary-fg: #18181b;
+    --success: #4ade80;
+    --danger: #f87171;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+}
+
+main {
+  width: 100%;
+  max-width: 400px;
+  padding: 24px 22px;
+  border-radius: 20px;
+  border: 0.5px solid var(--border);
+  background: var(--card);
+}
+
+.brand-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--subtle);
+  color: var(--fg);
+  flex: none;
+  margin-top: 2px;
+}
+
+h1 {
+  margin: 0 0 3px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.invite-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--success) 10%, transparent);
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.invite-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+input,
+select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid var(--field-border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--fg);
+  appearance: none;
+}
+
+.masked-token {
+  -webkit-text-security: disc;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+button[type='submit'] {
+  margin-top: 2px;
+  height: 44px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--primary);
+  color: var(--primary-fg);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button[type='submit']:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+#login-message {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: var(--danger);
+  font-size: 13.5px;
+}
+
+.advanced {
+  border-top: 0.5px dashed var(--border);
+  padding-top: 12px;
+}
+
+.advanced summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  user-select: none;
+  border-radius: 8px;
+  padding: 2px 0;
+}
+
+.advanced summary::-webkit-details-marker {
+  display: none;
+}
+
+.advanced summary:hover {
+  color: var(--fg);
+}
+
+.advanced-summary {
+  font-size: 12px;
+  font-weight: 400;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--subtle);
+  color: var(--muted);
+}
+
+.advanced-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.resume-link {
+  display: inline-block;
+  font-size: 13.5px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.resume-link:hover {
+  color: var(--fg);
+  text-decoration: underline;
+}
